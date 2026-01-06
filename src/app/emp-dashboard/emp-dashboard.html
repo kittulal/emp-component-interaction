@@ -1,0 +1,9 @@
+<div class="input-decorator">
+<h2>Components communication with @Input Decorator method</h2>
+
+<h3>Employee Dashboard</h3>
+<button (click)="isUserLoggedIn=true">Log In</button>
+<button (click)="isUserLoggedIn=false">Log Out</button>
+<app-emp-login [loginStatus]="isUserLoggedIn"></app-emp-login>
+</div>
+

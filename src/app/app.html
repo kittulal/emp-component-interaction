@@ -1,16 +1,31 @@
+<mat-grid-list cols="2" rowHeight="2:1">
+  <mat-grid-tile>
+    <div class="input-decorator">
+       <h1>{{ title() }}</h1>
+      <h2>Components communication with @Input Decorator value</h2>
 
-<h1>{{ title() }}</h1>
-<button class="log-button" (click)="userLoggedIn = !userLoggedIn">
-  {{ userLoggedIn ? 'Logout' : 'Login' }}
-</button>
-<div>
-  <h4>Text Color Buttons</h4>
-  <button class="button-gray" (click)="childTextColor = 'black'">Default</button>
-  <button class="button-blue" (click)="childTextColor = 'blue'">Blue</button>
-  <button class="button-green" (click)="childTextColor = 'green'">Green</button>
-  <button class="button-red" (click)="childTextColor = 'red'">Red</button>
-</div>
+      <button class="log-button" (click)="userLoggedIn = !userLoggedIn">
+        {{ userLoggedIn ? 'Logout' : 'Login' }}
+      </button>
 
+      <app-child [loggedIn]="userLoggedIn" [textColor]="childTextColor"></app-child>
+      <div>
+        <h4>Text Color Buttons</h4>
+        <button class="button-gray" (click)="childTextColor = 'black'">Default</button>
+        <button class="button-blue" (click)="childTextColor = 'blue'">Blue</button>
+        <button class="button-green" (click)="childTextColor = 'green'">Green</button>
+        <button class="button-red" (click)="childTextColor = 'red'">Red</button>
+      </div>
+    </div>
+  </mat-grid-tile>
+  <mat-grid-tile>
+    <!-- Add your emp-dashboard component here -->
+    <app-emp-dashboard></app-emp-dashboard>
+  </mat-grid-tile>
+  <mat-grid-tile>
+    <app-admin-dashboard></app-admin-dashboard>
+  </mat-grid-tile>
+  <mat-grid-tile>4</mat-grid-tile>
+</mat-grid-list>
 
-<app-child [loggedIn]="userLoggedIn" [textColor]="childTextColor"></app-child>
- <router-outlet></router-outlet>
+<router-outlet></router-outlet>

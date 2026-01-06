@@ -1,0 +1,11 @@
+<div class="input-decorator">   
+    <h2>Admin Dashboard</h2>
+    <h2>Components communication with ngOnChanges</h2>
+
+<h3>Employee Dashboard</h3>
+<button (click)="isUserLoggedIn=true">Log In</button>
+<button (click)="isUserLoggedIn=false">Log Out</button>
+{{isUserLoggedIn}}
+    <app-admin-login [loginStatus]="isUserLoggedIn"></app-admin-login>
+</div>
+
